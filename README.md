@@ -36,9 +36,36 @@ Start the server script and check for errors.
 Open a browser and navigate to http://127.0.0.1:8000 (or the assigned port).
 
 ## PROGRAM:
+from http.server import HTTPServer, BaseHTTPRequestHandler
+import platform
 
+
+class MyServer(BaseHTTPRequestHandler):
+
+    def do_GET(self):
+        self.send_response(200)
+        self.send_header("Content-type", "text/html")
+        self.end_headers()
+
+        html = "<html><body>"
+        html += "<h1>My Laptop Specifications</h1>"
+        html += "<p>System: " + platform.system() + "</p>"
+        html += "<p>Processor: " + platform.processor() + "</p>"
+        html += "<p>Machine: " + platform.machine() + "</p>"
+        html += "<p>Version: " + platform.version() + "</p>"
+        html += "</body></html>"
+
+        self.wfile.write(html.encode())
+
+
+server = HTTPServer(("localhost", 8000), MyServer)
+print("Server started successfully!")
+print("Open http://localhost:8000")
+server.serve_forever()
 
 ## OUTPUT:
+
+<img width="921" height="682" alt="Screenshot 2026-11-25 162454" src="https://github.com/user-attachments/assets/7762232b-7466-4aa7-bd8c-70903755da44" />
 
 
 ## RESULT:
